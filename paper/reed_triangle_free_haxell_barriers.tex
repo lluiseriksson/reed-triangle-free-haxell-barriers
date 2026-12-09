@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-Reed's $\omega, \Delta, \chi$ conjecture specializes on triangle-free graphs ($\omega(G)=2$) to $\chi(G) \le \lceil (\Delta(G)+3)/2 \rceil$, giving $\chi \le 5$ at both $\Delta=6$ and $\Delta=7$. Recent formal work (\texttt{PALOMAR-2026-12-09-000009}) verified Meloux's elementary proof for $\Delta = 6$ via superoptimal bipartite pairs $(A,B)$, punctured odd-cycle forests, and Haxell's degree-two independent transversal threshold $|P_i| \ge 2\Delta_H = 4$. Here we establish four sharp structural and quantitative results governing the $\Delta = 6 \to 7$ phase boundary, three-part independent transversals, and Goedgebeur's minimal triangle-free hierarchy. First, we prove algebraic complement degree-product identities and certify exact SAT/LP boundaries showing that every $3$-partite graph of maximum degree $d \le 7$ with parts of size $p \ge d+1$ admits an independent transversal ($p^*(3,d)=d+1$), tightly saturated by unbalanced $C_5$-blowups with $\delta = p$. Second, via SAT and $45/45$-edge-criticality pruning, we construct and certify a $30$-vertex $3$-regular bipartite $5K_{3,3}$ obstruction for $(d=3, p=5, m=6)$, alongside minimal $12$-vertex ($3K_{2,2}$) and $16$-vertex ($2K_{3,3}+K_{2,2}$) witnesses for $d=2, p=3$ and the $\Delta=7$ punctured-$C_5$ regime ($d=3, p=4$). Third, generalizing Meloux's cycle-contact inequality gives $M \le \Delta - 4$, creating a $-2$ Haxell deficit at $\Delta = 7$; moreover, analyzing Goedgebeur's $24$-vertex $7$-regular $5$-chromatic graph $G_{24}$ ($\chi_f = 24/7$, $16/84$ non-critical edges) yields a connected $7$-regular triangle-free $5$-chromatic graph $G_{48}$ whose optimal bipartite pair leaves an internal edge $(5,29) \in E(G[U])$ with $\deg_A(5)=\deg_B(5)=3$, unconditionally refuting Meloux's independent-hole invariant at $\Delta=7$. Fourth, combining Meloux's $\Delta=6$ theorem with Goedgebeur's order reduction unconditionally lifts the minimum $6$-chromatic order to $n(6) \ge 33$ and forces $\Delta(G)=7$ on any $(6,33)$ witness. All claims are cross-checked by $29$ constructive \texttt{Init}-only Lean 4.36.0 theorems ($0$ \texttt{sorry}, $0$ \texttt{Classical.choice}), $16$ AST-pure zero-float SHA-256 certificates, and $64$ adversarial \texttt{pytest} checks.
+Reed's $\omega, \Delta, \chi$ conjecture specializes on triangle-free graphs ($\omega(G)=2$) to $\chi(G) \le \lceil (\Delta(G)+3)/2 \rceil$, giving $\chi \le 5$ at both $\Delta=6$ and $\Delta=7$. Recent formal work (\texttt{PALOMAR-2026-12-09-000009}) verified Meloux's elementary proof for $\Delta = 6$ via superoptimal bipartite pairs $(A,B)$, punctured odd-cycle forests, and Haxell's degree-two independent transversal threshold $|P_i| \ge 2\Delta_H = 4$. Here we establish four sharp structural and quantitative results governing the $\Delta = 6 \to 7$ phase boundary, three-part independent transversals, and Goedgebeur's minimal triangle-free hierarchy. First, we prove algebraic complement degree-product identities and certify exact SAT boundaries showing that every $3$-partite graph of maximum degree $d \le 7$ with parts of size $p \ge d+1$ admits an independent transversal ($p^*(3,d)=d+1$), tightly saturated by unbalanced $C_5$-blowups with $\delta = p$. Second, via SAT and $45/45$-edge-criticality pruning, we construct and certify a $30$-vertex $3$-regular bipartite $5K_{3,3}$ obstruction for $(d=3, p=5, m \le 6)$, alongside minimal $12$-vertex ($3K_{2,2}$) and $16$-vertex ($2K_{3,3}+K_{2,2}$) witnesses for $d=2, p=3$ and the $\Delta=7$ punctured-$C_5$ regime ($d=3, p=4$). Third, generalizing Meloux's cycle-contact inequality gives $M \le \Delta - 4$, creating a $-2$ Haxell deficit at $\Delta = 7$; moreover, analyzing Goedgebeur's $24$-vertex $7$-regular $5$-chromatic graph $G_{24}$ ($\chi_f = 24/7$, $16/84$ non-critical edges) yields a connected $7$-regular triangle-free $5$-chromatic graph $G_{48}$ admitting a superoptimal bipartite pair with an internal edge $(5,29) \in E(G[U])$ and $\deg_A(5)=\deg_B(5)=3$, unconditionally refuting the universal form of Meloux's independent-hole invariant at $\Delta=7$. Fourth, combining Meloux's $\Delta=6$ theorem with Goedgebeur's order reduction unconditionally lifts the minimum $6$-chromatic order to $n(6) \ge 33$ and forces $\Delta(G)=7$ on any $(6,33)$ witness. All claims are cross-checked by $29$ \texttt{Init}-only Lean 4.36.0 declarations ($0$ \texttt{sorry}, $0$ \texttt{Classical.choice}), $16$ AST-pure zero-float SHA-256 certificates, and $68$ adversarial \texttt{pytest} checks.
 \end{abstract}
 
 \section{Introduction and Cross-Platform Context}
@@ -42,11 +42,11 @@ Haxell's theorem~\cite{haxell2001} guarantees an independent transversal (IT) ac
 \begin{theorem}[Three-Part Degree-Product and Exact Threshold Dichotomy]\label{thm:three_part}
 Let $H$ be a $3$-partite graph on $(P_1, P_2, P_3)$ with $|P_i| = p$ and $\Delta(H) \le d$.
 \begin{enumerate}
-\item[(a)] If $p \ge d+1$ and $H$ admits no IT, then in the triangle-free complement $\overline{H}$ every non-edge $(v,w)\in E(H)\cap(P_2\times P_3)$ satisfies $\deg_{\overline{H}, P_1}(v)+\deg_{\overline{H}, P_1}(w)\ge p$. Moreover, for every vertex $z \in V(\overline{H})$ whose two cross-part degrees $x, y \le p$ satisfy $x+y \ge p+1$, the exact polynomial identity
+\item[(a)] If $p \ge d+1$ and $H$ admits no IT, then every non-edge $(v,w)\in E(\overline{H})\cap(P_2\times P_3)$ of $H$ satisfies $\deg_{H, P_1}(v)+\deg_{H, P_1}(w)\ge p$ (equivalently $\deg_{\overline{H}, P_1}(v)+\deg_{\overline{H}, P_1}(w)\le p$). Moreover, for any vertex $z$ whose cross-part complement degrees $x, y \le p$ satisfy $x+y \ge p+1$, the identity
 \begin{equation}\label{eq:prod_id}
 x y - p = (p - x)(p - y) + p\,(x + y - p - 1) \ge 0
 \end{equation}
-forces $xy \ge p$, while edge-triangle-freeness bounds $\sum_{(u,v)\in E(\overline{H}_{12})} (\deg_3(u)+\deg_3(v)) \le p\,|E(\overline{H}_{12})|$.
+forces $xy \ge p$, while triangle-freeness of $\overline{H}$ bounds $\sum_{(u,v)\in E(\overline{H}_{12})} (\deg_{\overline{H},P_3}(u)+\deg_{\overline{H},P_3}(v)) \le p\,|E(\overline{H}_{12})|$.
 \item[(b)] For $d = 1$ ($p=2$) and for all $1 \le d \le 7$ via exhaustive SAT certification, the exact $3$-part threshold is $p^*(3, d) = d + 1$: $p = d$ admits $K_{d,d}$ no-IT obstructions, whereas $p = d + 1$ has zero counterexamples.
 \item[(c)] For every $p = 2k \ge 2$, the unbalanced $C_5$-blowup partitioning $P_1 = X_1(k)\sqcup X_3(k)$, $P_2 = X_2(k)\sqcup X_4(k)$, and $P_3 = X_5(2k)$ is triangle-free with all chunk degrees in $\{2k, 3k\}$, showing $\delta(\overline{H}) = p$ is best possible.
 \end{enumerate}
@@ -82,7 +82,7 @@ Regime $(d, p)$ & Min Parts $m$ & Vertices $n$ & Edges $e$ & Structure & Critica
 $(1, 1)$ & $2$ ($m<2$ impossible) & $2$ & $1$ & $K_2$ & $1/1$ & Minimal No-IT \\
 $(2, 3)$ & $4$ ($m=3$ UNSAT) & $12$ & $12$ & $3K_{2,2}$ ($2$-reg bip.) & $12/12$ & Minimal No-IT \\
 $(3, 4)$ & $4$ ($m=3$ UNSAT) & $16$ & $22$ & $2K_{3,3}+K_{2,2}$ ($\Delta=3$) & $22/22$ & $\Delta=7$ $C_5$-regime \\
-$(3, 5)$ & $6$ ($m=4$ UNSAT) & $30$ & $45$ & $5K_{3,3}$ ($3$-reg bip.) & $45/45$ & Minimal $2d-1$ \\
+$(3, 5)$ & $\le 6$ ($m=4$ UNSAT) & $30$ & $45$ & $5K_{3,3}$ ($3$-reg bip.) & $45/45$ & Upper bound ($m=5$ open) \\
 \bottomrule
 \end{tabular}
 \caption{SAT-minimal independent transversal obstructions verified in Lean 4.36.0 and pure-$\mathbb{Z}$ Python.}
@@ -90,7 +90,7 @@ $(3, 5)$ & $6$ ($m=4$ UNSAT) & $30$ & $45$ & $5K_{3,3}$ ($3$-reg bip.) & $45/45$
 \end{table}
 
 \section{The \texorpdfstring{$\Delta = 6 \to 7$}{Delta = 6 to 7} Meloux Phase Transition on \texorpdfstring{$G_{24}$}{G24} and \texorpdfstring{$G_{48}$}{G48}}
-Meloux's proof for $\Delta = 6$ chooses a superoptimal pair $(A, B)$ of disjoint bipartite induced subgraphs maximizing $|A|+|B|$, minimizing internal edges $E(A)+E(B)$, and maximizing vertices of internal degree $\ge 2$. Every remaining hole $h \in U = V \setminus (A \cup B)$ satisfies $\deg_A(h) \ge 2$ and $\deg_B(h) \ge 2$. Extending Meloux's two-forest argument yields an explicit contact ceiling.
+Meloux's proof for $\Delta = 6$ chooses a superoptimal pair $(A, B)$ of disjoint bipartite induced subgraphs maximizing $|A|+|B|$, minimizing internal edges $E(A)+E(B)$, and maximizing vertices of internal degree $\ge 2$. Every remaining hole $h \in U = V \setminus (A \cup B)$ satisfies $\deg_A(h) \ge 2$ and $\deg_B(h) \ge 2$. Deleting degree-$1$ tree leaves from $G[A]$ and $G[B]$ until reaching the $2$-core/punctured-cycle blocks defines reduced cores $A' \subseteq A$ and $B' \subseteq B$, with $P_i^A \subseteq A'$ denoting the opposite-cycle vertex block of the $i$-th punctured odd cycle. Extending Meloux's two-forest argument yields an explicit contact ceiling.
 
 \begin{theorem}[Generalized Meloux Cycle-Contact Ceiling and $\Delta = 7$ Refutation]\label{thm:meloux_break}
 \begin{enumerate}
@@ -100,7 +100,7 @@ Meloux's proof for $\Delta = 6$ chooses a superoptimal pair $(A, B)$ of disjoint
 \end{equation}
 Thus $\Delta=6$ forces $M \le 2$ ($|P_i| \ge 4 = 2M$, Haxell-tight), whereas $\Delta=7$ permits $M = 3$, requiring odd girth $\ge 7$ ($|P_i| \ge 6$) and leaving a $-2$ Haxell deficit on punctured $C_5$'s.
 \item[(b)] (\textbf{Order--Coloring Duality}) $\chi(G) \le 4$ if and only if $\max_{(A,B)\text{ bip}} (|A|+|B|) = |V(G)|$. For any vertex-disjoint union of $r$ non-$4$-colorable subgraphs, every valid pair satisfies $|U| \ge r$.
-\item[(c)] (\textbf{Refutation of Meloux Lemma 3 at $\Delta = 7$}) Goedgebeur's $24$-vertex $7$-regular $5$-chromatic graph $G_{24}$ has $\alpha=7$, $\chi_f = 24/7$, $\mathrm{MaxOrder}=23$, $\min (E(A)+E(B)) = 17$ across all $24$ single-hole choices, and $16/84$ non-$5$-critical edges. Removing $(5,10)$ preserves $\chi(H)=5$ with optimal hole $h=5$ achieving $\deg_A(5)=\deg_B(5)=3$ and $10 \in B$. Bridging two copies $H_1, H_2$ across $(5,29)$ and $(10,34)$ yields a connected, $7$-regular, triangle-free, $5$-chromatic graph $G_{48}$ ($48$ vertices, $168$ edges) satisfying $\mathrm{MaxOrder}(G_{48}) = 46$, optimal $E(A)+E(B) = 34$, and $U = \{5, 29\}$ containing the edge $(5, 29)$ with $\deg_A(5)=\deg_B(5)=3$ and $\deg_U(5)=1$, which unconditionally violates Meloux's Lemma~3 invariant ($\deg_U(h)=0$).
+\item[(c)] (\textbf{Universal Refutation of Meloux Lemma 3 at $\Delta = 7$}) Goedgebeur's $24$-vertex $7$-regular $5$-chromatic graph $G_{24}$ has $\alpha=7$, $\chi_f = 24/7$, $\mathrm{MaxOrder}=23$, single-hole edge minima $\min (E(A)+E(B)) \in \{17,18\}$ across all $24$ holes ($\min_h = 17$, none $\le 16$), and $16/84$ non-$5$-critical edges. Removing $(5,10)$ preserves $\chi(H)=5$ with $\min (E(A)+E(B)) = 17$ for every single hole $h \in V(H)$ and optimal hole $h=5$ achieving $\deg_A(5)=\deg_B(5)=3$ and $10 \in B$. Bridging two copies $H_1, H_2$ across $(5,29)$ and $(10,34)$ yields a connected, $7$-regular, triangle-free, $5$-chromatic graph $G_{48}$ ($48$ vertices, $168$ edges) satisfying $\mathrm{MaxOrder}(G_{48}) = 46$ (by part~(b)) and global optimal $E(A)+E(B) = 34$, admitting a superoptimal bipartite pair with $U = \{5, 29\}$ containing the internal edge $(5, 29)$ ($\deg_A(5)=\deg_B(5)=3$, $\deg_U(5)=1$). This unconditionally refutes the universal form of Meloux's Lemma~3 invariant ($\deg_U(h)=0$ for every superoptimal pair) at $\Delta=7$.
 \end{enumerate}
 \end{theorem}
 
@@ -121,7 +121,7 @@ Every triangle-free $6$-chromatic graph satisfies $|V(G)| \ge 33$ ($n(6) \ge 33$
 By Goedgebeur~\cite[Claim~4]{goedgebeur2020}, any $(6, 32)$ triangle-free graph satisfies $\Delta(G) = 6$, and any $(6, 33)$ triangle-free graph satisfies $\Delta(G) \in \{6, 7\}$. Meloux's theorem (\texttt{PALOMAR-2026-12-09-000009}) establishes $\Delta(G) \le 6 \implies \chi(G) \le 5$, eliminating $(6, 32)$ completely and excluding $\Delta=6$ from $(6, 33)$. Removing any vertex $v$ of degree $7$ and $N(v)$ from a $(6,33,7)$-graph removes $8$ vertices and lowers $\chi$ by at most $1$, producing a $(5, 25, \le 6)$ triangle-free witness.
 \end{proof}
 
-Table~\ref{tab:ladder} and Figure~\ref{fig:fig3} record exact rational fractional chromatic numbers $\chi_f(G)$ (certified via strong primal--dual LP certificates over $\mathbb{Q}$) against $(\Delta+3)/2$ and $\chi(G)$ across the classic and minimal triangle-free benchmark ladder, including a pure-integer verification of Hoffman--Singleton's Moore equation $A^2 + A - 6I = J$ proving $\alpha(\mathrm{HoSi}) \le 15$ and $\chi_f(\mathrm{HoSi}) = 10/3$ with zero eigenvalues.
+Table~\ref{tab:ladder} and Figure~\ref{fig:fig3} record exact rational fractional chromatic numbers $\chi_f(G)$ (certified via strong primal--dual LP certificates over $\mathbb{Q}$, using Bron--Kerbosch MIS enumeration for $n \le 24$ and the pure-integer Cauchy--Schwarz Moore bound $(50-k)(k+6)\ge 49k \implies k \le 15$ for Hoffman--Singleton) against $(\Delta+3)/2$ and $\chi(G)$ across benchmark triangle-free graphs ($G_{40}$ has $\alpha=12$ certified by exact Bron--Kerbosch and $6$-colorability certified, with $\chi=6$ per~\cite{goedgebeur2020}).
 
 \begin{table}[t]
 \centering
@@ -137,10 +137,10 @@ Chv\'atal & $12$ & $4$ & $4$ & $3 = 3.000$ & $7/2$ & $4$ & $1/2$ \\
 Clebsch & $16$ & $5$ & $5$ & $16/5 = 3.200$ & $4$ & $4$ & $4/5$ \\
 Goedgebeur $G_{24}$ & $24$ & $7$ & $7$ & $24/7 \approx 3.429$ & $5$ & $5$ & $11/7$ \\
 Hoffman--Singleton & $50$ & $7$ & $15$ & $10/3 \approx 3.333$ & $5$ & $4$ & $5/3$ \\
-Goedgebeur $G_{40}$ & $40$ & $12$ & $12$ & $\ge 10/3$ & $15/2$ & $6$ & $\le 25/6$ \\
+Goedgebeur $G_{40}$ & $40$ & $12$ & $12$ & $\ge 10/3$ & $15/2$ & $6^\dagger$ & $\le 25/6$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact rational fractional chromatic numbers and Reed slacks across triangle-free extremal benchmarks.}
+\caption{Exact rational fractional chromatic numbers and Reed slacks across triangle-free benchmarks ($^\dagger$$6$-colorable and $\alpha=12$ certified; $\chi=6$ per~\cite{goedgebeur2020}).}
 \label{tab:ladder}
 \end{table}
 
@@ -154,9 +154,9 @@ Goedgebeur $G_{40}$ & $40$ & $12$ & $12$ & $\ge 10/3$ & $15/2$ & $6$ & $\le 25/6
 \section{Formal Verification and Reproducibility}
 Every theoretical and computational result is verified across three independent layers:
 \begin{itemize}
-\item \textbf{Lean 4.36.0 (\texttt{-DwarningAsError=true}, \texttt{Init}-only):} $29$ audited theorems across \texttt{Defs.lean}, \texttt{ThreePart\allowbreak IT.lean}, \texttt{Szabo\allowbreak Tardos.lean}, and \texttt{Goedgebeur\allowbreak Delta7.lean} ($0$ \texttt{sorry}, $0$ \texttt{Classical.\allowbreak choice}, $0$ \texttt{Lean.\allowbreak ofReduceBool}, $0$ \texttt{Mathlib}).
+\item \textbf{Lean 4.36.0 (\texttt{-DwarningAsError=true}, \texttt{Init}-only):} $29$ audited declarations across \texttt{Defs.lean}, \texttt{ThreePart\allowbreak IT.lean}, \texttt{Szabo\allowbreak Tardos.lean}, and \texttt{Goedgebeur\allowbreak Delta7.lean} ($0$ \texttt{sorry}, $0$ \texttt{Classical.\allowbreak choice}, $0$ \texttt{Lean.\allowbreak ofReduceBool}, $0$ \texttt{Mathlib}), combining structural/algebraic identities with kernel-checked (\texttt{decide}) finite-graph certificates ($G_{24}, H_{24}, G_{48}$ $5$-colorings/regularity/degrees, $30\mathrm{v}$ $5K_{3,3}$, Chv\'atal, HoSi).
 \item \textbf{AST-Pure Zero-Float Python (\texttt{verify\_reed\_barriers.py}):} Self-audits AST ($0$ floats, $0$ \texttt{ast.Div}, $0$ floating libraries) and writes $16/16$ SHA-256 certificates (\texttt{C01}--\texttt{C16}) + \texttt{MANIFEST.json}.
-\item \textbf{Adversarial Test Suite:} $64$ independent \texttt{pytest} verifications covering all edge-criticality, SAT, Moore-equation, coloring, and $G_{48}$ invariants.
+\item \textbf{Adversarial SAT/MaxSAT Suite:} $68$ independent \texttt{pytest} verifications (\texttt{Glucose4} + \texttt{RC2}) covering $m=3$ ($d=1..7$) SAT UNSAT, $84$-edge $G_{24}$ criticality ($68/16$), $24$-hole $G_{24}/H_{24}$ $E_{\min}=17$ optimality, non-$4$-colorability of $G_{24}$ and $G_{48}$, and $\alpha(G_{40})=12$.
 \end{itemize}
 
 \begin{thebibliography}{9}

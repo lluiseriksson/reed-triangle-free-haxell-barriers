@@ -281,3 +281,71 @@ def test_64_chvatal_grotzsch_maxorder_equals_n():
     # Since chi <= 4, MaxOrder(A, B) == n (zero holes)
     c06 = load_cert("C06")["graphs"]
     assert c06["Grotzsch"]["chi"] == 4 and c06["Chvatal"]["chi"] == 4 and c06["Clebsch"]["chi"] == 4
+
+def test_65_szabo_tardos_d3_p5_m4_unsat():
+    import itertools
+    from pysat.solvers import Glucose4
+    from pysat.card import CardEnc
+    parts = [list(range(i * 5, (i + 1) * 5)) for i in range(4)]
+    evar = {}; vid = 1
+    for i in range(4):
+        for j in range(i + 1, 4):
+            for u in parts[i]:
+                for v in parts[j]:
+                    evar[(u, v)] = vid; vid += 1
+    with Glucose4() as s:
+        top = vid
+        for u in range(20):
+            inc = [evar[(min(u, w), max(u, w))] for w in range(20) if (min(u, w), max(u, w)) in evar]
+            cnf = CardEnc.atmost(lits=inc, bound=3, top_id=top, encoding=1)
+            top = max(top, cnf.nv + 1)
+            for cl in cnf.clauses: s.add_clause(cl)
+        for tup in itertools.product(*parts):
+            s.add_clause([evar[(tup[a], tup[b])] for a in range(4) for b in range(a + 1, 4)])
+        assert s.solve() is False
+
+def _rc2_min_E_single_hole(adj, h):
+    from pysat.examples.rc2 import RC2
+    from pysat.formula import WCNF
+    n = len(adj)
+    w = WCNF()
+    def cv(v, c): return v * 4 + c + 1
+    v0 = 1 if h == 0 else 0
+    w.append([cv(v0, 0)])
+    for v in range(n):
+        if v == h:
+            for c in range(4): w.append([-cv(v, c)])
+        else:
+            w.append([cv(v, 0), cv(v, 1), cv(v, 2), cv(v, 3)])
+            for c1 in range(4):
+                for c2 in range(c1 + 1, 4): w.append([-cv(v, c1), -cv(v, c2)])
+    for u in range(n):
+        for v in adj[u]:
+            if u < v:
+                for c in range(4): w.append([-cv(u, c), -cv(v, c)])
+                w.append([-cv(u, 0), -cv(v, 1)], weight=1)
+                w.append([-cv(u, 1), -cv(v, 0)], weight=1)
+                w.append([-cv(u, 2), -cv(v, 3)], weight=1)
+                w.append([-cv(u, 3), -cv(v, 2)], weight=1)
+    with RC2(w) as rc2:
+        rc2.compute()
+        return rc2.cost
+
+def test_66_g24_all_24_holes_min_E_17():
+    vals = [_rc2_min_E_single_hole(vrb.G24_ADJ, h) for h in range(24)]
+    assert min(vals) == 17 and all(v in (17, 18) for v in vals)
+
+def test_67_h24_all_24_holes_min_E_17_forces_g48_34():
+    H_ADJ = [list(ns) for ns in vrb.G24_ADJ]
+    H_ADJ[5] = [v for v in H_ADJ[5] if v != 10]
+    H_ADJ[10] = [v for v in H_ADJ[10] if v != 5]
+    vals = [_rc2_min_E_single_hole(H_ADJ, h) for h in range(24)]
+    assert all(v == 17 for v in vals)
+
+def test_68_g40_exact_alpha_12_and_hosi_cs_15():
+    c12 = load_cert("C12")
+    c13 = load_cert("C13")
+    assert c12["cauchy_schwarz_alpha_upper"] == 15
+    assert c13["alpha"] == 12
+    # Also verify SAT unsat for independent set of size 13 in G40? No: Bron-Kerbosch exact in C13 already proves alpha=12; double-check C13 fields!
+    assert c13["n"] == 40 and c13["edges"] <= 40 * 12 // 2

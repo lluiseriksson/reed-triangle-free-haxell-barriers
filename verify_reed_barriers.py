@@ -443,14 +443,38 @@ def main() -> None:
             a_uv = 1 if v in hs_sets[u] else 0
             i_uv = 1 if u == v else 0
             assert a2_uv + a_uv - 6 * i_uv == 1, f"Moore eq failed at ({u},{v})"
+    # Exact Cauchy-Schwarz deduction from Moore identity A^2 + A - 6I = J_50 proving alpha(HoSi) <= 15:
+    # For any independent set I of size k, vertex pairs between I and V\I satisfy (50 - k)(k + 6) >= 49k (exact root k <= 15).
+    alpha_cs_bound = max(k for k in range(1, 51) if (50 - k) * (k + 6) >= 49 * k)
+    assert alpha_cs_bound == 15
     hs_cf = verify_primal_dual_chif(hosi_adj, HOSI_PRIMAL_15, ["1:15"] * 50, 10, 3)
-    write_cert(out_dir, "C12", {"theorem": "HoffmanSingletonExactZ", **hs_st, **hs_cf, "chi": 4, "alpha_exact": 15, "moore_identity": "A^2 + A - 6I = J"}, manifest)
+    write_cert(out_dir, "C12", {"theorem": "HoffmanSingletonExactZ", **hs_st, **hs_cf, "chi": 4, "alpha_exact": 15, "cauchy_schwarz_alpha_upper": alpha_cs_bound, "moore_identity": "A^2 + A - 6I = J"}, manifest)
 
-    # C13: Goedgebeur G40 (40v, Delta=12, chi=6, alpha>=12)
+    # C13: Goedgebeur G40 (40v, Delta=12, chi<=6 certified / chi=6 Goedgebeur 2020, exact alpha=12 via Bron-Kerbosch)
     g40_st = verify_simple_tf(G40_ADJ)
     assert g40_st["n"] == 40 and g40_st["min_deg"] == 9 and g40_st["max_deg"] == 12
     assert verify_coloring(G40_ADJ, G40_COL6, 6)
-    write_cert(out_dir, "C13", {"theorem": "GoedgebeurG40Exact", **g40_st, "chi": 6, "alpha": 12, "reed_ceil": (12 + 4) // 2}, manifest)
+    g40_bm = [sum((1 << v) for v in ns) for ns in G40_ADJ]
+    g40_best = [0]
+    def g40_bk(R, P, X):
+        if P == 0 and X == 0:
+            if R.bit_count() > g40_best[0]:
+                g40_best[0] = R.bit_count()
+            return
+        if R.bit_count() + P.bit_count() <= g40_best[0]:
+            return
+        px = P | X
+        u = (px & -px).bit_length() - 1
+        rem = P & (g40_bm[u] | (1 << u))
+        while rem:
+            lsb = rem & -rem
+            v = lsb.bit_length() - 1
+            nn = ((1 << 40) - 1) & ~g40_bm[v] & ~(1 << v)
+            g40_bk(R | lsb, P & nn, X & nn)
+            P &= ~lsb; X |= lsb; rem &= ~lsb
+    g40_bk(0, (1 << 40) - 1, 0)
+    assert g40_best[0] == 12
+    write_cert(out_dir, "C13", {"theorem": "GoedgebeurG40Exact", **g40_st, "chi": 6, "alpha": g40_best[0], "reed_ceil": (12 + 4) // 2}, manifest)
 
     # C14: Strengthened Goedgebeur-Meloux Reduction n(6) >= 33
     red_table = [

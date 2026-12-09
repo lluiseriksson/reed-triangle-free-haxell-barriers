@@ -100,7 +100,7 @@ def fig2():
     ax1.legend(loc="upper left", frameon=True)
 
     # Panel B: Degree-budget comparison in Optimal(A, B) at Delta=6 vs G24 & G48 (Delta=7)
-    cats = ["Meloux\n" r"($\Delta=6$)", r"$G_{24}$ $h=13$" "\n" r"($\Delta=7$)", r"$H_{24}$ $h=5$" "\n" r"($\deg=6$)", r"$G_{48}$ $U=\{5,29\}$" "\n" r"($\Delta=7$)"]
+    cats = ["Meloux\n" r"($\Delta=6$)", r"$G_{24}$ $h=5$" "\n" r"($\Delta=7$)", r"$H_{24}$ $h=5$" "\n" r"($\deg=6$)", r"$G_{48}$ $U=\{5,29\}$" "\n" r"($\Delta=7$)"]
     dA = [3, 3, 3, 3]
     dB = [3, 4, 3, 3]
     dU = [0, 0, 0, 1]
