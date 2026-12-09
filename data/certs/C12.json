@@ -1,5 +1,6 @@
 {
   "alpha_exact": 15,
+  "cauchy_schwarz_alpha_upper": 15,
   "chi": 4,
   "chi_f_den": 3,
   "chi_f_num": 10,
