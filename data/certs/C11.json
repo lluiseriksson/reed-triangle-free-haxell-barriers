@@ -1,0 +1,47 @@
+{
+  "table": [
+    {
+      "M_max": 1,
+      "c5_part4_gap": 2,
+      "delta": 5,
+      "haxell_part_req": 2,
+      "min_odd_cycle_needed": 3
+    },
+    {
+      "M_max": 2,
+      "c5_part4_gap": 0,
+      "delta": 6,
+      "haxell_part_req": 4,
+      "min_odd_cycle_needed": 5
+    },
+    {
+      "M_max": 3,
+      "c5_part4_gap": -2,
+      "delta": 7,
+      "haxell_part_req": 6,
+      "min_odd_cycle_needed": 7
+    },
+    {
+      "M_max": 4,
+      "c5_part4_gap": -4,
+      "delta": 8,
+      "haxell_part_req": 8,
+      "min_odd_cycle_needed": 9
+    },
+    {
+      "M_max": 5,
+      "c5_part4_gap": -6,
+      "delta": 9,
+      "haxell_part_req": 10,
+      "min_odd_cycle_needed": 11
+    },
+    {
+      "M_max": 6,
+      "c5_part4_gap": -8,
+      "delta": 10,
+      "haxell_part_req": 12,
+      "min_odd_cycle_needed": 13
+    }
+  ],
+  "theorem": "OddGirthMelouxMargins"
+}

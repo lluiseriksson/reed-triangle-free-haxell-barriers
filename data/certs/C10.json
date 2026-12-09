@@ -1,0 +1,21 @@
+{
+  "U": [
+    5,
+    29
+  ],
+  "dA_5": 3,
+  "dB_5": 3,
+  "dU_5": 1,
+  "edges": 168,
+  "max_deg": 7,
+  "max_order": 46,
+  "min_deg": 7,
+  "n": 48,
+  "theorem": "G48MelouxLemma3Refutation",
+  "total_E": 34,
+  "triangle_free": true,
+  "u_edge": [
+    5,
+    29
+  ]
+}

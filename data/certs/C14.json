@@ -1,0 +1,21 @@
+{
+  "n6_lower_bound": 33,
+  "table": [
+    {
+      "order": 31,
+      "status": "Eliminated (Goedgebeur 2020)"
+    },
+    {
+      "delta_if_exists": 6,
+      "order": 32,
+      "status": "Eliminated (Goedgebeur Obs + Meloux Delta<=6 => chi<=5)"
+    },
+    {
+      "delta_if_exists": 7,
+      "meloux_forced_deletion_target": "(5, 25, <=6)",
+      "order": 33,
+      "status": "Open frontier: Delta=7 counterexample to Reed"
+    }
+  ],
+  "theorem": "GoedgebeurMelouxN6Ge33"
+}

@@ -1,0 +1,65 @@
+{
+  "graphs": {
+    "C5": {
+      "chi": 3,
+      "chi_f_den": 2,
+      "chi_f_num": 5,
+      "edges": 5,
+      "max_deg": 2,
+      "min_deg": 2,
+      "n": 5,
+      "reed_ceil": 3,
+      "strong_duality_exact": true,
+      "triangle_free": true
+    },
+    "Chvatal": {
+      "chi": 4,
+      "chi_f_den": 1,
+      "chi_f_num": 3,
+      "edges": 24,
+      "max_deg": 4,
+      "min_deg": 4,
+      "n": 12,
+      "reed_ceil": 4,
+      "strong_duality_exact": true,
+      "triangle_free": true
+    },
+    "Clebsch": {
+      "chi": 4,
+      "chi_f_den": 5,
+      "chi_f_num": 16,
+      "edges": 40,
+      "max_deg": 5,
+      "min_deg": 5,
+      "n": 16,
+      "reed_ceil": 4,
+      "strong_duality_exact": true,
+      "triangle_free": true
+    },
+    "Grotzsch": {
+      "chi": 4,
+      "chi_f_den": 10,
+      "chi_f_num": 29,
+      "edges": 20,
+      "max_deg": 5,
+      "min_deg": 3,
+      "n": 11,
+      "reed_ceil": 4,
+      "strong_duality_exact": true,
+      "triangle_free": true
+    },
+    "Petersen": {
+      "chi": 3,
+      "chi_f_den": 2,
+      "chi_f_num": 5,
+      "edges": 15,
+      "max_deg": 3,
+      "min_deg": 3,
+      "n": 10,
+      "reed_ceil": 3,
+      "strong_duality_exact": true,
+      "triangle_free": true
+    }
+  },
+  "theorem": "ClassicTriangleFreeLadder"
+}

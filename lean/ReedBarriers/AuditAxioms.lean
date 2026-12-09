@@ -1,0 +1,35 @@
+import ReedBarriers.ThreePartIT
+import ReedBarriers.SzaboTardos
+import ReedBarriers.GoedgebeurDelta7
+
+#print axioms ReedBarriers.two_part_free_margin
+#print axioms ReedBarriers.three_part_residual_blocks
+#print axioms ReedBarriers.nonedge_blocked_deg_sum
+#print axioms ReedBarriers.tripartite_tf_product_id
+#print axioms ReedBarriers.tripartite_tf_product_floor
+#print axioms ReedBarriers.tripartite_edge_disjoint_deg_sum
+#print axioms ReedBarriers.c5_blowup_all_degrees_ge_p
+#print axioms ReedBarriers.three_part_d1_p2_deg_contradiction
+#print axioms ReedBarriers.reed_tf_delta6_eq_delta7
+#print axioms ReedBarriers.cert_st_d1_p1_m2
+#print axioms ReedBarriers.cert_m3_d1_p2_has_it
+
+#print axioms ReedBarriers.meloux_contact_ceiling
+#print axioms ReedBarriers.odd_girth_haxell_margin
+#print axioms ReedBarriers.delta7_c5_haxell_deficit
+#print axioms ReedBarriers.kdd_component_blocks
+#print axioms ReedBarriers.cert_st12_no_it
+#print axioms ReedBarriers.cert_st16_no_it
+#print axioms ReedBarriers.st30_five_k33_no_it
+
+#print axioms ReedBarriers.bipartite_pair_cover_partition
+#print axioms ReedBarriers.bridged_two_blocks_hole_floor
+#print axioms ReedBarriers.goedgebeur_meloux_n6_33
+#print axioms ReedBarriers.fractional_reed_sandwich_check
+#print axioms ReedBarriers.cert_g24_simple_tf_7reg
+#print axioms ReedBarriers.cert_g24_valid_5col
+#print axioms ReedBarriers.cert_h24_hole5_optimal_witness
+#print axioms ReedBarriers.cert_g48_simple_tf_7reg_5col
+#print axioms ReedBarriers.cert_g48_meloux_lemma3_refuted
+#print axioms ReedBarriers.cert_chvatal12_tf_4reg_4col
+#print axioms ReedBarriers.cert_hosi50_tf_7reg_4col

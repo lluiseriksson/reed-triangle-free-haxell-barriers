@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "chi": 3,
+      "chi_f": "5/2",
+      "delta": 2,
+      "name": "C5",
+      "reed_frac": "5/2",
+      "slack": "0/1"
+    },
+    {
+      "chi": 3,
+      "chi_f": "5/2",
+      "delta": 3,
+      "name": "Petersen",
+      "reed_frac": "3/1",
+      "slack": "1/2"
+    },
+    {
+      "chi": 4,
+      "chi_f": "29/10",
+      "delta": 5,
+      "name": "Grotzsch",
+      "reed_frac": "4/1",
+      "slack": "11/10"
+    },
+    {
+      "chi": 4,
+      "chi_f": "3/1",
+      "delta": 4,
+      "name": "Chvatal",
+      "reed_frac": "7/2",
+      "slack": "1/2"
+    },
+    {
+      "chi": 4,
+      "chi_f": "16/5",
+      "delta": 5,
+      "name": "Clebsch",
+      "reed_frac": "4/1",
+      "slack": "4/5"
+    },
+    {
+      "chi": 5,
+      "chi_f": "24/7",
+      "delta": 7,
+      "name": "G24",
+      "reed_frac": "5/1",
+      "slack": "11/7"
+    },
+    {
+      "chi": 4,
+      "chi_f": "10/3",
+      "delta": 7,
+      "name": "HoSi",
+      "reed_frac": "5/1",
+      "slack": "5/3"
+    }
+  ],
+  "theorem": "FractionalReedSlackSpectrum"
+}

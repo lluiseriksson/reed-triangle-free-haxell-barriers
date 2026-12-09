@@ -1,0 +1,6 @@
+{
+  "crit12": 12,
+  "crit16": 22,
+  "crit30": 45,
+  "theorem": "ObstructionEdgeCriticality"
+}

@@ -1,0 +1,13 @@
+{
+  "dA": 3,
+  "dB": 3,
+  "edges": 83,
+  "hole": 5,
+  "max_deg": 7,
+  "min_deg": 6,
+  "n": 24,
+  "node10_side": "B",
+  "theorem": "H24Hole5AlignedWitness",
+  "total_E": 17,
+  "triangle_free": true
+}

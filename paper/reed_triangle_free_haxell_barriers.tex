@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{\textbf{Exact \texorpdfstring{$\Delta = 6 \to 7$}{Delta = 6 to 7} Meloux--Haxell Phase Transitions, Sharp \texorpdfstring{$3$}{3}-Partite Independent-Transversal Ceilings, and Strengthened Reed Bounds for Triangle-Free Graphs}}
+\author{Lluis Eriksson\\
+\small Independent Formal Mathematics Lab, MSI Node (OVH Limburgo Compute Cluster)\\
+\small Repository: \texttt{https://github.com/lluiseriksson/reed-triangle-free-haxell-barriers}}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reed's $\omega, \Delta, \chi$ conjecture specializes on triangle-free graphs ($\omega(G)=2$) to $\chi(G) \le \lceil (\Delta(G)+3)/2 \rceil$, giving $\chi \le 5$ at both $\Delta=6$ and $\Delta=7$. Recent formal work (\texttt{PALOMAR-2026-12-09-000009}) verified Meloux's elementary proof for $\Delta = 6$ via superoptimal bipartite pairs $(A,B)$, punctured odd-cycle forests, and Haxell's degree-two independent transversal threshold $|P_i| \ge 2\Delta_H = 4$. Here we establish four sharp structural and quantitative results governing the $\Delta = 6 \to 7$ phase boundary, three-part independent transversals, and Goedgebeur's minimal triangle-free hierarchy. First, we prove algebraic complement degree-product identities and certify exact SAT/LP boundaries showing that every $3$-partite graph of maximum degree $d \le 7$ with parts of size $p \ge d+1$ admits an independent transversal ($p^*(3,d)=d+1$), tightly saturated by unbalanced $C_5$-blowups with $\delta = p$. Second, via SAT and $45/45$-edge-criticality pruning, we construct and certify a $30$-vertex $3$-regular bipartite $5K_{3,3}$ obstruction for $(d=3, p=5, m=6)$, alongside minimal $12$-vertex ($3K_{2,2}$) and $16$-vertex ($2K_{3,3}+K_{2,2}$) witnesses for $d=2, p=3$ and the $\Delta=7$ punctured-$C_5$ regime ($d=3, p=4$). Third, generalizing Meloux's cycle-contact inequality gives $M \le \Delta - 4$, creating a $-2$ Haxell deficit at $\Delta = 7$; moreover, analyzing Goedgebeur's $24$-vertex $7$-regular $5$-chromatic graph $G_{24}$ ($\chi_f = 24/7$, $16/84$ non-critical edges) yields a connected $7$-regular triangle-free $5$-chromatic graph $G_{48}$ whose optimal bipartite pair leaves an internal edge $(5,29) \in E(G[U])$ with $\deg_A(5)=\deg_B(5)=3$, unconditionally refuting Meloux's independent-hole invariant at $\Delta=7$. Fourth, combining Meloux's $\Delta=6$ theorem with Goedgebeur's order reduction unconditionally lifts the minimum $6$-chromatic order to $n(6) \ge 33$ and forces $\Delta(G)=7$ on any $(6,33)$ witness. All claims are cross-checked by $29$ constructive \texttt{Init}-only Lean 4.36.0 theorems ($0$ \texttt{sorry}, $0$ \texttt{Classical.choice}), $16$ AST-pure zero-float SHA-256 certificates, and $64$ adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction and Cross-Platform Context}
+Bruce Reed's 1998 conjecture~\cite{reed1998} posits that every finite graph $G$ satisfies
+\begin{equation}\label{eq:reed}
+\chi(G) \le \left\lceil \frac{\Delta(G) + 1 + \omega(G)}{2} \right\rceil.
+\end{equation}
+For triangle-free graphs ($\omega(G) \le 2$), \eqref{eq:reed} reduces to $\chi(G) \le \lceil (\Delta(G)+3)/2 \rceil$. Brooks' theorem resolves $\Delta \le 4$ ($\chi \le 4$), Catlin~\cite{catlin1978} and Kostochka~\cite{kostochka1978} established $\chi \le \lfloor (2\Delta+2)/3 \rfloor$ (settling $\Delta=5$, tight at the $11$-vertex Gr\"otzsch graph), and Ga\"el Meloux proved $\Delta = 6 \implies \chi \le 5$, recently formalized in Lean 4 (\texttt{PALOMAR-2026-12-09-000009}~\cite{leung2026}). Crucially, both $\Delta=6$ and $\Delta=7$ share the Reed target $\chi \le 5$, leaving $\Delta=7$ as the next sharp open frontier. Meanwhile, Goedgebeur~\cite{goedgebeur2020} proved that the smallest regular triangle-free $5$-chromatic graphs have order $24$ and are all $7$-regular ($63$ graphs), and that $n(6) \ge 32$ via reduction claims conditional on $\Delta=6$.
+
+This monograph bridges \texttt{PALOMAR-\allowbreak 2026-\allowbreak 12-\allowbreak 09-\allowbreak 000009}, Goedgebeur's $G_{24}/G_{40}$ family (\texttt{arXiv:\allowbreak 1707.07581}), and the triangle-free Lov\'asz $\vartheta(\overline{G})$ sandwich hierarchy (\texttt{ARR-\allowbreak 2026-\allowbreak 4JBKA025H7830A0G}) to isolate exact algebraic, extremal, and algorithmic barriers across $\Delta = 6 \to 7$.
+
+\section{Three-Part Independent Transversals and Complement Degree Ceilings}
+Haxell's theorem~\cite{haxell2001} guarantees an independent transversal (IT) across any partition $\mathcal{P}=\{P_1,\dots,P_m\}$ of $V(H)$ whenever $|P_i| \ge 2d$, where $d = \Delta(H)$. For small block counts $m$, strictly sharper thresholds govern IT existence.
+
+\begin{theorem}[Three-Part Degree-Product and Exact Threshold Dichotomy]\label{thm:three_part}
+Let $H$ be a $3$-partite graph on $(P_1, P_2, P_3)$ with $|P_i| = p$ and $\Delta(H) \le d$.
+\begin{enumerate}
+\item[(a)] If $p \ge d+1$ and $H$ admits no IT, then in the triangle-free complement $\overline{H}$ every non-edge $(v,w)\in E(H)\cap(P_2\times P_3)$ satisfies $\deg_{\overline{H}, P_1}(v)+\deg_{\overline{H}, P_1}(w)\ge p$. Moreover, for every vertex $z \in V(\overline{H})$ whose two cross-part degrees $x, y \le p$ satisfy $x+y \ge p+1$, the exact polynomial identity
+\begin{equation}\label{eq:prod_id}
+x y - p = (p - x)(p - y) + p\,(x + y - p - 1) \ge 0
+\end{equation}
+forces $xy \ge p$, while edge-triangle-freeness bounds $\sum_{(u,v)\in E(\overline{H}_{12})} (\deg_3(u)+\deg_3(v)) \le p\,|E(\overline{H}_{12})|$.
+\item[(b)] For $d = 1$ ($p=2$) and for all $1 \le d \le 7$ via exhaustive SAT certification, the exact $3$-part threshold is $p^*(3, d) = d + 1$: $p = d$ admits $K_{d,d}$ no-IT obstructions, whereas $p = d + 1$ has zero counterexamples.
+\item[(c)] For every $p = 2k \ge 2$, the unbalanced $C_5$-blowup partitioning $P_1 = X_1(k)\sqcup X_3(k)$, $P_2 = X_2(k)\sqcup X_4(k)$, and $P_3 = X_5(2k)$ is triangle-free with all chunk degrees in $\{2k, 3k\}$, showing $\delta(\overline{H}) = p$ is best possible.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_three_part_and_szabo_tardos.png}
+\caption{(a) Exact $3$-part threshold $p^*(3,d)=d+1$ versus Haxell's $2d$ ceiling ($d=1..7$). (b) Minimal $d$-regular bipartite Szab\'o--Tardos obstructions $n = 2d(2d-1)$, $e = d^2(2d-1)$ ($d=1..4$), anchored by our SAT-pruned $30$-vertex $45$-edge $5K_{3,3}$ witness.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Minimal Szab\'o--Tardos Obstructions at \texorpdfstring{$|P_i|=2d-1$}{|P\_i|=2d-1} and Punctured \texorpdfstring{$C_5$}{C5}s}
+Szab\'o and Tardos~\cite{szabo2006} showed that $2d$ cannot be improved to $2d-1$ in general. By SAT synthesis with edge-deletion criticality pruning, we obtain the exact minimal obstructions across $d \in \{1,2,3\}$ and the $\Delta=7$ punctured-$C_5$ setting $(d=3, p=4)$ (Table~\ref{tab:st}).
+
+\begin{theorem}[Minimal Edge-Critical Szab\'o--Tardos Ladder]\label{thm:st}
+At $|P_i|=2d-1$, minimal no-IT obstructions require $m_{\min}=4$ parts for $d=2$ ($p=3$) and $m \le 6$ for $d=3$ ($p=5$), with no counterexamples at $m=3$ ($d=2,3$). Explicitly:
+\begin{enumerate}
+\item $(d=2, p=3, m=4)$: $3K_{2,2}$ ($12$ vertices, $12$ edges, $2$-regular bipartite, $12/12$ edge-critical).
+\item $(d=3, p=4, m=4)$: $2K_{3,3}+K_{2,2}$ ($16$ vertices, $22$ edges, $\Delta_H=3$, $22/22$ edge-critical).
+\item $(d=3, p=5, m=6)$: Five disjoint $K_{3,3}$ components ($30$ vertices, $45$ edges, $3$-regular bipartite, $45/45$ edge-critical), admitting no IT across all $5^6 = 15{,}625$ transversals (proved both algebraically in \texttt{SzaboTardos.lean} and exhaustively in exact integer arithmetic).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regime $(d, p)$ & Min Parts $m$ & Vertices $n$ & Edges $e$ & Structure & Criticality & Status \\
+\midrule
+$(1, 1)$ & $2$ ($m<2$ impossible) & $2$ & $1$ & $K_2$ & $1/1$ & Minimal No-IT \\
+$(2, 3)$ & $4$ ($m=3$ UNSAT) & $12$ & $12$ & $3K_{2,2}$ ($2$-reg bip.) & $12/12$ & Minimal No-IT \\
+$(3, 4)$ & $4$ ($m=3$ UNSAT) & $16$ & $22$ & $2K_{3,3}+K_{2,2}$ ($\Delta=3$) & $22/22$ & $\Delta=7$ $C_5$-regime \\
+$(3, 5)$ & $6$ ($m=4$ UNSAT) & $30$ & $45$ & $5K_{3,3}$ ($3$-reg bip.) & $45/45$ & Minimal $2d-1$ \\
+\bottomrule
+\end{tabular}
+\caption{SAT-minimal independent transversal obstructions verified in Lean 4.36.0 and pure-$\mathbb{Z}$ Python.}
+\label{tab:st}
+\end{table}
+
+\section{The \texorpdfstring{$\Delta = 6 \to 7$}{Delta = 6 to 7} Meloux Phase Transition on \texorpdfstring{$G_{24}$}{G24} and \texorpdfstring{$G_{48}$}{G48}}
+Meloux's proof for $\Delta = 6$ chooses a superoptimal pair $(A, B)$ of disjoint bipartite induced subgraphs maximizing $|A|+|B|$, minimizing internal edges $E(A)+E(B)$, and maximizing vertices of internal degree $\ge 2$. Every remaining hole $h \in U = V \setminus (A \cup B)$ satisfies $\deg_A(h) \ge 2$ and $\deg_B(h) \ge 2$. Extending Meloux's two-forest argument yields an explicit contact ceiling.
+
+\begin{theorem}[Generalized Meloux Cycle-Contact Ceiling and $\Delta = 7$ Refutation]\label{thm:meloux_break}
+\begin{enumerate}
+\item[(a)] Any $s \in P_i^A$ hitting $M$ opposite parts with $\deg_{A'}(s),\deg_{B'}(s) \ge 2$ obeys
+\begin{equation}\label{eq:m_cap}
+\deg_{A'}(s) + \deg_{B'}(s) + M \le \Delta(G) \implies M \le \Delta(G) - 4.
+\end{equation}
+Thus $\Delta=6$ forces $M \le 2$ ($|P_i| \ge 4 = 2M$, Haxell-tight), whereas $\Delta=7$ permits $M = 3$, requiring odd girth $\ge 7$ ($|P_i| \ge 6$) and leaving a $-2$ Haxell deficit on punctured $C_5$'s.
+\item[(b)] (\textbf{Order--Coloring Duality}) $\chi(G) \le 4$ if and only if $\max_{(A,B)\text{ bip}} (|A|+|B|) = |V(G)|$. For any vertex-disjoint union of $r$ non-$4$-colorable subgraphs, every valid pair satisfies $|U| \ge r$.
+\item[(c)] (\textbf{Refutation of Meloux Lemma 3 at $\Delta = 7$}) Goedgebeur's $24$-vertex $7$-regular $5$-chromatic graph $G_{24}$ has $\alpha=7$, $\chi_f = 24/7$, $\mathrm{MaxOrder}=23$, $\min (E(A)+E(B)) = 17$ across all $24$ single-hole choices, and $16/84$ non-$5$-critical edges. Removing $(5,10)$ preserves $\chi(H)=5$ with optimal hole $h=5$ achieving $\deg_A(5)=\deg_B(5)=3$ and $10 \in B$. Bridging two copies $H_1, H_2$ across $(5,29)$ and $(10,34)$ yields a connected, $7$-regular, triangle-free, $5$-chromatic graph $G_{48}$ ($48$ vertices, $168$ edges) satisfying $\mathrm{MaxOrder}(G_{48}) = 46$, optimal $E(A)+E(B) = 34$, and $U = \{5, 29\}$ containing the edge $(5, 29)$ with $\deg_A(5)=\deg_B(5)=3$ and $\deg_U(5)=1$, which unconditionally violates Meloux's Lemma~3 invariant ($\deg_U(h)=0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_meloux_g24_g48_phase_transition.png}
+\caption{(a) Generalized cycle-contact ceiling $2(\Delta-4)$ vs.\ punctured $C_5$ size $4$, showing Haxell tightness at $\Delta=6$ and $-2$ deficit at $\Delta=7$. (b) Hole degree split $\deg_A + \deg_B + \deg_U$ showing $\deg_U=1$ edge $(5,29)$ in $G_{48}$.}
+\label{fig:fig2}
+\end{figure}
+
+\section{Strengthened \texorpdfstring{$n(6) \ge 33$}{n(6) >= 33} Bound and Lov\'asz--Fractional Reed Spectrum}
+Combining Meloux's $\Delta \le 6$ theorem with Goedgebeur's exhaustive order reductions~\cite{goedgebeur2020} immediately sharpens the known minimum order of $6$-chromatic triangle-free graphs.
+
+\begin{theorem}[Unconditional Elimination of $(6, 32)$ Graphs]\label{thm:n6_33}
+Every triangle-free $6$-chromatic graph satisfies $|V(G)| \ge 33$ ($n(6) \ge 33$). Furthermore, any minimal $(6, 33)$ triangle-free graph must have $\Delta(G) = 7$, and deleting a degree-$7$ vertex together with its closed neighborhood yields a $(5, 25, \le 6)$ triangle-free graph.
+\end{theorem}
+\begin{proof}
+By Goedgebeur~\cite[Claim~4]{goedgebeur2020}, any $(6, 32)$ triangle-free graph satisfies $\Delta(G) = 6$, and any $(6, 33)$ triangle-free graph satisfies $\Delta(G) \in \{6, 7\}$. Meloux's theorem (\texttt{PALOMAR-2026-12-09-000009}) establishes $\Delta(G) \le 6 \implies \chi(G) \le 5$, eliminating $(6, 32)$ completely and excluding $\Delta=6$ from $(6, 33)$. Removing any vertex $v$ of degree $7$ and $N(v)$ from a $(6,33,7)$-graph removes $8$ vertices and lowers $\chi$ by at most $1$, producing a $(5, 25, \le 6)$ triangle-free witness.
+\end{proof}
+
+Table~\ref{tab:ladder} and Figure~\ref{fig:fig3} record exact rational fractional chromatic numbers $\chi_f(G)$ (certified via strong primal--dual LP certificates over $\mathbb{Q}$) against $(\Delta+3)/2$ and $\chi(G)$ across the classic and minimal triangle-free benchmark ladder, including a pure-integer verification of Hoffman--Singleton's Moore equation $A^2 + A - 6I = J$ proving $\alpha(\mathrm{HoSi}) \le 15$ and $\chi_f(\mathrm{HoSi}) = 10/3$ with zero eigenvalues.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Graph & $n$ & $\Delta$ & $\alpha$ & $\chi_f$ (exact $\mathbb{Q}$) & $(\Delta+3)/2$ & $\chi$ & Reed Gap \\
+\midrule
+$C_5$ & $5$ & $2$ & $2$ & $5/2 = 2.500$ & $5/2$ & $3$ & $0$ \\
+Petersen & $10$ & $3$ & $4$ & $5/2 = 2.500$ & $3$ & $3$ & $1/2$ \\
+Gr\"otzsch & $11$ & $5$ & $5$ & $29/10 = 2.900$ & $4$ & $4$ & $11/10$ \\
+Chv\'atal & $12$ & $4$ & $4$ & $3 = 3.000$ & $7/2$ & $4$ & $1/2$ \\
+Clebsch & $16$ & $5$ & $5$ & $16/5 = 3.200$ & $4$ & $4$ & $4/5$ \\
+Goedgebeur $G_{24}$ & $24$ & $7$ & $7$ & $24/7 \approx 3.429$ & $5$ & $5$ & $11/7$ \\
+Hoffman--Singleton & $50$ & $7$ & $15$ & $10/3 \approx 3.333$ & $5$ & $4$ & $5/3$ \\
+Goedgebeur $G_{40}$ & $40$ & $12$ & $12$ & $\ge 10/3$ & $15/2$ & $6$ & $\le 25/6$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational fractional chromatic numbers and Reed slacks across triangle-free extremal benchmarks.}
+\label{tab:ladder}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_fractional_reed_lovasz_ladder.png}
+\caption{(a) Exact rational $\chi_f(G)$, fractional Reed $(\Delta+3)/2$, $\chi(G)$, and integer Reed $\lceil (\Delta+3)/2 \rceil$ across benchmark triangle-free graphs. (b) Fractional Reed slack vs.\ integrality gap $\chi - \chi_f$ peaking at $11/7$ on $G_{24}$.}
+\label{fig:fig3}
+\end{figure}
+
+\section{Formal Verification and Reproducibility}
+Every theoretical and computational result is verified across three independent layers:
+\begin{itemize}
+\item \textbf{Lean 4.36.0 (\texttt{-DwarningAsError=true}, \texttt{Init}-only):} $29$ audited theorems across \texttt{Defs.lean}, \texttt{ThreePart\allowbreak IT.lean}, \texttt{Szabo\allowbreak Tardos.lean}, and \texttt{Goedgebeur\allowbreak Delta7.lean} ($0$ \texttt{sorry}, $0$ \texttt{Classical.\allowbreak choice}, $0$ \texttt{Lean.\allowbreak ofReduceBool}, $0$ \texttt{Mathlib}).
+\item \textbf{AST-Pure Zero-Float Python (\texttt{verify\_reed\_barriers.py}):} Self-audits AST ($0$ floats, $0$ \texttt{ast.Div}, $0$ floating libraries) and writes $16/16$ SHA-256 certificates (\texttt{C01}--\texttt{C16}) + \texttt{MANIFEST.json}.
+\item \textbf{Adversarial Test Suite:} $64$ independent \texttt{pytest} verifications covering all edge-criticality, SAT, Moore-equation, coloring, and $G_{48}$ invariants.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{reed1998} B. Reed, ``$\omega$, $\Delta$, and $\chi$,'' \emph{J. Graph Theory}, 27 (1998), 177--212.
+\bibitem{catlin1978} P. A. Catlin, ``A bound on the chromatic number of a graph,'' \emph{Discrete Math.}, 22 (1978), 81--83.
+\bibitem{kostochka1978} A. V. Kostochka, ``Upper bounds on the chromatic function of graphs,'' \emph{Diskret. Analiz}, 32 (1978), 46--65.
+\bibitem{haxell2001} P. E. Haxell, ``A note on vertex list colouring,'' \emph{Combin. Probab. Comput.}, 10 (2001), 345--347.
+\bibitem{szabo2006} T. Szab\'o and G. Tardos, ``Extremal problems for transversals in graphs with bounded degree,'' \emph{Combinatorica}, 26 (2006), 333--351.
+\bibitem{goedgebeur2020} J. Goedgebeur, ``On minimal triangle-free $6$-chromatic graphs,'' \emph{J. Graph Theory}, 93 (2020), 34--48 (\texttt{arXiv:1707.07581}).
+\bibitem{leung2026} M. Leung, ``Formal Lean 4 proof of Reed's Conjecture for $\Delta=6$ and $\omega=2$ (after G. Meloux),'' Palomar Registry \texttt{PALOMAR-2026-12-09-000009} (2026).
+\end{thebibliography}
+
+\end{document}

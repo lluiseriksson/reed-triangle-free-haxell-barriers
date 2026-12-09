@@ -1,0 +1,14 @@
+{
+  "alpha_exact": 15,
+  "chi": 4,
+  "chi_f_den": 3,
+  "chi_f_num": 10,
+  "edges": 175,
+  "max_deg": 7,
+  "min_deg": 7,
+  "moore_identity": "A^2 + A - 6I = J",
+  "n": 50,
+  "strong_duality_exact": true,
+  "theorem": "HoffmanSingletonExactZ",
+  "triangle_free": true
+}

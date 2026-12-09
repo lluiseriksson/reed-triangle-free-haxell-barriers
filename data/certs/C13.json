@@ -1,0 +1,11 @@
+{
+  "alpha": 12,
+  "chi": 6,
+  "edges": 213,
+  "max_deg": 12,
+  "min_deg": 9,
+  "n": 40,
+  "reed_ceil": 8,
+  "theorem": "GoedgebeurG40Exact",
+  "triangle_free": true
+}

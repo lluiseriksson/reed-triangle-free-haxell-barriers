@@ -1,0 +1,14 @@
+{
+  "alpha": 7,
+  "chi": 5,
+  "chi_f_den": 7,
+  "chi_f_num": 24,
+  "edges": 84,
+  "max_deg": 7,
+  "min_deg": 7,
+  "mis_count": 109,
+  "n": 24,
+  "strong_duality_exact": true,
+  "theorem": "GoedgebeurG24Exact",
+  "triangle_free": true
+}
