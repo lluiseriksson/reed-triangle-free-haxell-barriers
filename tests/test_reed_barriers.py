@@ -55,6 +55,33 @@ def test_10_to_16_three_part_sat_ladder(d):
     parts = [list(range(d)), list(range(d, 2 * d)), list(range(2 * d, 3 * d))]
     edges = [[u, v] for u in parts[0] for v in parts[1]]
     assert not vrb.has_it_exact(parts, edges)
+    # Live Glucose4 SAT verification proving p = d + 1 has NO no-IT witness:
+    from pysat.solvers import Glucose4
+    from pysat.card import CardEnc
+    p = d + 1
+    sat_parts = [list(range(i * p, (i + 1) * p)) for i in range(3)]
+    n_tot = 3 * p
+    evar = {}
+    vid = 1
+    for i in range(3):
+        for j in range(i + 1, 3):
+            for u in sat_parts[i]:
+                for v in sat_parts[j]:
+                    evar[(u, v)] = vid
+                    vid += 1
+    with Glucose4() as s:
+        top = vid
+        for u in range(n_tot):
+            inc = [evar[(min(u, w), max(u, w))] for w in range(n_tot) if (min(u, w), max(u, w)) in evar]
+            cnf = CardEnc.atmost(lits=inc, bound=d, top_id=top, encoding=1)
+            top = max(top, cnf.nv + 1)
+            for cl in cnf.clauses:
+                s.add_clause(cl)
+        for a in sat_parts[0]:
+            for b in sat_parts[1]:
+                for c in sat_parts[2]:
+                    s.add_clause([evar[(a, b)], evar[(a, c)], evar[(b, c)]])
+        assert s.solve() is False
 
 def test_17_szabo_tardos_d1_k2():
     assert not vrb.has_it_exact([[0], [1]], [[0, 1]])
@@ -210,6 +237,21 @@ def test_46_g24_non5crit_and_5crit_partition():
     c16 = load_cert("C16")
     assert c16["g24_non5crit_count"] == 16 and c16["g24_5crit_count"] == 68
     assert c16["g24_non5crit_count"] + c16["g24_5crit_count"] == 84
+    noncrit_set = {tuple(sorted(e)) for e in c16["non5crit_edges"]}
+    from pysat.solvers import Glucose4
+    crit_checked = 0
+    for u in range(24):
+        for v in vrb.G24_ADJ[u]:
+            if u < v and (u, v) not in noncrit_set:
+                with Glucose4() as s:
+                    for x in range(24): s.add_clause([x*4+1, x*4+2, x*4+3, x*4+4])
+                    for a in range(24):
+                        for b in vrb.G24_ADJ[a]:
+                            if a < b and not (a == u and b == v):
+                                for c in range(4): s.add_clause([-(a*4+c+1), -(b*4+c+1)])
+                    assert s.solve() is True
+                crit_checked += 1
+    assert crit_checked == 68
 
 @pytest.mark.parametrize("edge_idx", range(16))
 def test_47_to_62_each_noncrit_edge_preserves_chi5(edge_idx):
