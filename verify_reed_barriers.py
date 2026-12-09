@@ -480,7 +480,7 @@ def main() -> None:
     red_table = [
         {"order": 31, "status": "Eliminated (Goedgebeur 2020)"},
         {"order": 32, "delta_if_exists": 6, "status": "Eliminated (Goedgebeur Obs + Meloux Delta<=6 => chi<=5)"},
-        {"order": 33, "delta_if_exists": 7, "meloux_forced_deletion_target": "(5, 25, <=6)", "status": "Open frontier: Delta=7 counterexample to Reed"}
+        {"order": 33, "delta_if_exists": 7, "meloux_forced_deletion_target": "(5, 25, <=7)", "status": "Open frontier: Delta=7 counterexample to Reed"}
     ]
     write_cert(out_dir, "C14", {"theorem": "GoedgebeurMelouxN6Ge33", "n6_lower_bound": 33, "table": red_table}, manifest)
 

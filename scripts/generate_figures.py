@@ -60,7 +60,7 @@ def fig1():
         ax2.text(bar.get_x() + bar.get_width()/2, val + 2.5, str(val), ha="center", va="bottom", fontsize=8)
     for bar, val in zip(b2, edges_kdd):
         ax2.text(bar.get_x() + bar.get_width()/2, val + 2.5, str(val), ha="center", va="bottom", fontsize=8)
-    ax2.annotate("SAT minimal: 30v, 45e\n(45/45 edge-critical)", xy=(2, 45), xytext=(1.1, 88),
+    ax2.annotate("SAT-pruned: 30v, 45e\n(45/45 critical, m<=6)", xy=(2, 45), xytext=(1.05, 88),
                  arrowprops=dict(arrowstyle="->", color="black", lw=1.0), fontsize=8.2,
                  bbox=dict(boxstyle="round,pad=0.25", fc="#fff8dc", ec="#888"))
     ax2.set_title(r"(b) Szabó–Tardos $d$-Regular Obstructions ($|P_i|=2d-1$)", fontsize=10.5)
